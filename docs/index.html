@@ -16,7 +16,7 @@
   <div class="top-inner">
     <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"></span>RegenX.eco <small>Agriculture · Farm diagnostics</small></a>
     <nav class="nav" aria-label="Sections">
-      <a href="#overview">Overview</a><a href="#map-sec">Map</a><a href="#figures">Satellite images</a><a href="#vhr">High-resolution views</a><a href="#results">Results</a>
+      <a href="#overview">Overview</a><a href="#map-sec">Map</a><a href="#figures">Satellite images</a><a href="#record">Record to Nov 2026</a><a href="#vhr">High-resolution views</a><a href="#results">Results</a>
       <a href="#validation">Tests</a><a href="#data">Data &amp; method</a>
     </nav>
   </div>
@@ -24,17 +24,19 @@
 
 <main id="main" class="wrap">
   <section class="hero" id="overview">
-    <p class="eyebrow">Agriculture · Site assessment · July 2026</p>
+    <p class="eyebrow">Agriculture · Site assessment · July 2026, updated December 2026</p>
     <h1>Sujawal Farm: multi-sensor farm diagnostics</h1>
     <p class="lede">Five years of Sentinel-2 indices, Sentinel-1 radar and Sentinel-5P aerosol were read over one Indus-delta farm in
       Sujawal, Sindh, and set beside a regional seven-layer terrain and flood model. The record shows a monsoon (kharif) greenness peak,
-      a moisture supply tied to the monsoon and a widespread optical salinity signal.</p>
+      a moisture supply tied to the monsoon and a widespread optical salinity signal. In December 2026 the record was extended to
+      30 November 2026: the 2026 kharif peak and the monsoon moisture level match the earlier years, but there is no clear year-on-year
+      NDVI trend, and the 2026 rise in aerosol rests on that one year.</p>
     <p class="notice"><strong>What this is, and is not.</strong> A satellite reading of the farm from open Copernicus records. Nothing here
       has been checked against soil samples, crop records or a field visit; ground-truthing is the first phase of the roadmap.</p>
     <ul class="stats" aria-label="Headline figures">
       <li><b>19.65 km²</b><span>mapped area (measured)</span></li>
-      <li><b>256 of 381</b><span>Sentinel-2 scenes usable</span></li>
-      <li><b>0.45</b><span>kharif peak NDVI, Sep–Oct</span></li>
+      <li><b>276 of 416</b><span>Sentinel-2 scenes usable, Jul 2021–Nov 2026</span></li>
+      <li><b>0.4832</b><span>kharif peak NDVI 2026 (test passed)</span></li>
       <li><b>Not run</b><span>ground-truth test</span></li>
     </ul>
     <p class="byline">Prepared by Mr. Dinar Wali, RegenX.eco · Centroid 24.5792° N, 68.2226° E (WGS84, as stated in the project deck)</p>
@@ -68,6 +70,23 @@
     <p class="credit">Contains modified Copernicus Sentinel data 2026; analysis RegenX.eco.</p>
   </section>
 
+  <section class="block" id="record" aria-labelledby="h-rec">
+    <h2 id="h-rec">Five-year record and within-farm map, to 30 November 2026</h2>
+    <p class="muted">The left figure is the farm-mean record from Copernicus Browser statistics, 7 July 2021 to 30 November 2026, with the
+      season tests drawn on it. The right figure is a 10 m per-pixel reading for December 2025 to November 2026 from Sentinel-2 surface
+      reflectance in Google Earth Engine, with cloud and shadow pixels masked. Zones are a satellite reading of cropping pattern, not of soil or
+      yield. Select an image to open it at full size.</p>
+    <div class="gallery wide">
+      <figure><a href="img/series-2021-2026.jpg"><img src="img/series-2021-2026.jpg" alt="Charts of farm-mean NDVI, moisture index and aerosol index from July 2021 to November 2026, with kharif peaks, rabi and monsoon means and Jan–Nov aerosol means marked" loading="lazy" width="1800" height="1650"></a>
+        <figcaption><b>NDVI, moisture and aerosol, July 2021 to November 2026.</b> The 2026 kharif peak sits inside the 2021–2025 range, and monsoon
+          moisture on cloud-screened scenes matches the earlier figure. Neither annual NDVI nor aerosol shows a trend that survives leaving one year out.</figcaption></figure>
+      <figure><a href="img/fieldmap-2025-12-2026-11.jpg"><img src="img/fieldmap-2025-12-2026-11.jpg" alt="Three maps of the farm: 12-month median NDVI, kharif 2026 NDVI, and cropping-pattern zones with open water in blue" loading="lazy" width="2250" height="1140"></a>
+        <figcaption><b>Within-farm NDVI and cropping-pattern zones, December 2025 to November 2026.</b> Blue is open water. About two thirds of
+          land pixels fall in the same zone as the year before.</figcaption></figure>
+    </div>
+    <p class="credit">Contains modified Copernicus Sentinel data 2021–2026 (Sentinel-2 L2A, Sentinel-5P); analysis RegenX.eco.</p>
+  </section>
+
   <section class="block" id="vhr" aria-labelledby="h-vhr">
     <h2 id="h-vhr">Very-high-resolution views, 2017 to 2023</h2>
     <p class="muted">Commercial satellite imagery, far finer than the 10 m Sentinel-2 pixels above (the exact pixel size is not stated by the provider view), with the farm boundary drawn from the project's KML. The most recent
@@ -91,12 +110,14 @@
       <thead><tr><th scope="col">Figure</th><th scope="col">Value</th><th scope="col">Kind</th><th scope="col">Note</th></tr></thead>
       <tbody>
         <tr><td>Mapped area</td><td>19.65 km²</td><td><span class="tag measured">measured</span></td><td>The deck also gives 4,857 acres. Cross-check: the KML boundary recomputed for this page gives about 19.74 km² (+0.5%).</td></tr>
-        <tr><td>Usable Sentinel-2 scenes (NDVI/NDMI/NDWI)</td><td>256 of 381</td><td><span class="tag measured">measured</span></td><td>277 of 380 for EVI/SAVI.</td></tr>
-        <tr><td>Kharif peak NDVI (Sep–Oct)</td><td>0.45</td><td><span class="tag measured">measured</span></td><td>Other slides give "steady near 0.43"; the yearly time-series peaks range 0.4449–0.5089.</td></tr>
+        <tr><td>Usable Sentinel-2 scenes, Jul 2021 to Nov 2026</td><td>276 of 416</td><td><span class="tag measured">measured</span></td><td>Scene cloud at most 20%. The deck's 256 of 381 (to July 2026) counts one repeated export row twice.</td></tr>
+        <tr><td>Kharif peak NDVI, 2026</td><td>0.4832</td><td><span class="tag measured">measured</span></td><td>Highest September–October scene (1 October 2026). 2021 to 2025: 0.4449 to 0.5089. The deck quotes 0.45.</td></tr>
         <tr><td>July floor NDVI</td><td>0.10</td><td><span class="tag measured">measured</span></td><td>Pre-monsoon bare season; a low July value is normal, not decline. The year of the July composite is not stated.</td></tr>
-        <tr><td>Monsoon NDMI</td><td>0.27</td><td><span class="tag measured">measured</span></td><td>Near zero from January to June. Not yet recomputed from cloud-screened scenes (see the tests below).</td></tr>
-        <tr><td>Rabi (winter) NDVI, 2022 to 2026</td><td>0.21 to 0.25</td><td><span class="tag measured">measured</span></td><td>2022–2025 are flat near 0.20–0.21 and only 2026 is higher, so the rise rests on one year.</td></tr>
-        <tr><td>Annual mean aerosol index, 2026</td><td>0.8282 UVAI</td><td><span class="tag measured">measured</span></td><td>2026 runs only to July, so it includes the May–June dust peak and not the monsoon clearing. Not comparable with full years.</td></tr>
+        <tr><td>Monsoon NDMI (Jul to Sep), usable scenes</td><td>0.2613</td><td><span class="tag measured">measured</span></td><td>Mean of 31 usable scenes, 2021 to 2026; 3 to 7 per year. The deck gives about 0.27. On all scenes, including cloudy ones, it is 0.2031.</td></tr>
+        <tr><td>Rabi NDVI trend (Jan to Mar, usable scenes, 2022 to 2026)</td><td>+0.00837 NDVI per year</td><td><span class="tag measured">measured</span></td><td>Rabi means 0.2108, 0.2096, 0.2296, 0.2172, 0.2488. The deck reports 0.21 to 0.25.</td></tr>
+        <tr><td>Land cropped in both kharif and rabi, Dec 2025 to Nov 2026</td><td>637.39 ha</td><td><span class="tag modelled">modelled</span></td><td>k-means zone on kharif and rabi NDVI. Kharif only: 711.07 ha; little crop cover: 490.87 ha.</td></tr>
+        <tr><td>Open water, Dec 2025 to Nov 2026</td><td>141.39 ha</td><td><span class="tag measured">measured</span></td><td>Pixels with 12-month median NDWI above 0 (7.1% of the polygon). The year before: 65.85 ha.</td></tr>
+        <tr><td>Aerosol index, January to November 2026</td><td>0.7731 UVAI</td><td><span class="tag measured">measured</span></td><td>Highest of 2022 to 2026 for the same months (2022 to 2025: 0.2039 to 0.4888). Regional air on a 7 km grid, not the farm.</td></tr>
         <tr><td>Sujawal Taluka area at high or very high flood vulnerability</td><td>40.5%</td><td><span class="tag modelled">modelled</span></td><td>Layer 4 (inundation) of the regional seven-layer model; a regional figure, not for the farm. The deck does not name the dataset; it rests on analysis of the 2010 and 2022 floods.</td></tr>
       </tbody>
     </table></div>
@@ -107,8 +128,15 @@
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Test</th><th scope="col">Outcome</th><th scope="col">Detail</th></tr></thead>
       <tbody>
-        <tr><td>Ground truth of crop, salinity, moisture and pond findings</td><td><span class="tag notrun">not run</span></td><td>No ground-truth or independent-date check is recorded. Ground-truthing and soil sampling are Phase 1 of the roadmap. The deck says sensors are cross-checked against each other but records no test result.</td></tr>
-        <tr><td>Monsoon NDMI recomputed on cloud-screened scenes</td><td><span class="tag notrun">not run</span></td><td>The 0.27 monsoon NDMI has not been recomputed from the 256 usable scenes or with a per-pixel cloud mask. In the unscreened series, NDMI is 0.6817 on 16 Aug 2022 when NDVI is −0.0101, a cloud signature.</td></tr>
+        <tr><td>Re-export matches the earlier export</td><td><span class="tag pass">pass</span></td><td>On the 350 dates both exports share, NDVI is identical on 348; 2024-12-18 and 2026-04-07 differ by at most 0.0118 after archive reprocessing. Pixel counts match. The other indices agree the same way; the aerosol series is identical on all 1,672 shared dates.</td></tr>
+        <tr><td>Earlier figures reproduced from the export</td><td><span class="tag pass">pass</span></td><td>The season definitions reproduce the earlier kharif peaks and rabi means exactly. The deck's 256 of 381 and the earlier 2026 aerosol mean of 0.8282 count the 6 June 2026 row twice; counted once, they are 255 of 380 and 0.8266.</td></tr>
+        <tr><td>Kharif peak, new year: 2026 inside the 2021–2025 range</td><td><span class="tag pass">pass</span></td><td>The 2026 kharif peak (0.4832) was not in the July 2026 record. It falls inside 0.4449 to 0.5089, so the steady kharif peak holds for a further year.</td></tr>
+        <tr><td>Monsoon NDMI recomputed on cloud-screened scenes</td><td><span class="tag pass">pass</span></td><td>On usable scenes the July–September NDMI is 0.2613 (yearly 0.2456 to 0.2843), close to the deck's 0.27. The 6 scenes with the cloud signature (NDMI above 0.5, NDVI below 0.05) are all 100% cloud and none passes the screen. Without the screen the mean is lower (0.2031), not higher.</td></tr>
+        <tr><td>Rabi NDVI rise: leave one year out</td><td><span class="tag partial">partial</span></td><td>On usable scenes the rise (+0.00837/yr) keeps its sign whichever year is left out (+0.00393 to +0.01052). On all scenes it reverses without 2026 (−0.00315). The next rabi season is not yet observed.</td></tr>
+        <tr><td>Annual NDVI trend (greening or degrading): leave one year out</td><td><span class="tag fail">fail</span></td><td>Full calendar years 2022–2025 on usable scenes give +0.00133/yr, and leaving out 2022 turns it negative. No greening or degrading trend is claimed.</td></tr>
+        <tr><td>Aerosol rise into 2026: same months, leave one year out</td><td><span class="tag fail">fail</span></td><td>January–November means rise +0.06317/yr over 2022–2026, but without 2026 the slope is −0.02357/yr. 2026 is high; a rising trend is not shown.</td></tr>
+        <tr><td>Within-farm zones: same zones the year before</td><td><span class="tag partial">partial</span></td><td>68.7% of land pixels keep their zone against December 2024–November 2025; kharif NDVI per pixel correlates at r = 0.716. Naming zones by cropping pattern was chosen after a first ranking by kharif NDVI alone kept only 38.5%, so this is not a blind test.</td></tr>
+        <tr><td>Ground truth of crop, salinity, moisture and pond findings</td><td><span class="tag notrun">not run</span></td><td>No ground-truth check is recorded. Ground-truthing and soil sampling are Phase 1 of the roadmap.</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -118,24 +146,26 @@
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Data</th><th scope="col">Detail</th><th scope="col">Resolution</th></tr></thead>
       <tbody>
-        <tr><td>Sentinel-2 L2A (NDVI, EVI, SAVI, NDMI, NDWI, optical salinity index)</td><td>Jul 2021 to Jul 2026; cloud screen 10 to 20%</td><td>10 m</td></tr>
+        <tr><td>Sentinel-2 L2A (NDVI, EVI, SAVI, NDMI, NDWI, optical salinity index)</td><td>7 Jul 2021 to 30 Nov 2026, Copernicus Browser statistics over the farm polygon; scenes with scene cloud at most 20% used</td><td>10 m</td></tr>
+        <tr><td>Sentinel-2 L2A surface reflectance, per pixel (Earth Engine COPERNICUS/S2_SR_HARMONIZED)</td><td>Dec 2025 to Nov 2026 (54 scenes) and Dec 2024 to Nov 2025 (53 scenes); cloud, shadow and cirrus pixels masked</td><td>10 m</td></tr>
         <tr><td>Sentinel-1 GRD, C-band VV</td><td>Radar backscatter for surface moisture and open water</td><td>10 m</td></tr>
-        <tr><td>Sentinel-5P UV Aerosol Index 340/380</td><td>Jul 2021 to Jul 2026</td><td>7 km</td></tr>
+        <tr><td>Sentinel-5P UV Aerosol Index 340/380</td><td>6 Jul 2021 to 30 Nov 2026, daily</td><td>7 km</td></tr>
         <tr><td>Regional seven-layer model</td><td>Elevation, slope, surface water, inundation, land cover, forest cover and subtypes for Sujawal Taluka; dataset names are not given in the deck</td><td>not stated</td></tr>
       </tbody>
     </table></div>
     <ol class="method">
-      <li>Filter each sensor to the farm polygon and date range in Google Earth Engine; mask cloud; build median composites; clip to the farm.</li>
-      <li>Take five-year index time series from Copernicus Browser statistics.</li>
-      <li>Collapse the series into a month-of-year cropping calendar.</li>
-      <li>Compare the same season across years (kharif peak, rabi mean) instead of raw annual means.</li>
+      <li>Take five-year index time series from Copernicus Browser statistics over the farm polygon; keep scenes with scene cloud at most 20%.</li>
+      <li>Re-export the series to 30 November 2026, check the overlap against the July 2026 export, and join the two.</li>
+      <li>Compare like seasons across years instead of raw annual means: kharif peak (highest September–October scene), monsoon moisture (July–September mean), rabi (January–March mean).</li>
+      <li>Test each claimed change by leaving one year out; use full calendar years only for annual trends.</li>
+      <li>In Earth Engine, build 12-month and seasonal per-pixel medians at 10 m, mask water (median NDWI above 0), and group land pixels into three cropping-pattern zones (k-means on kharif and rabi NDVI); repeat for the year before to check the zones hold.</li>
     </ol>
   </section>
 </main>
 
 <footer class="foot"><div class="wrap">
   <p>RegenX.eco · Islamabad · Terrain, observation and validation models for coastlines, cities, farmland, mines and glaciers.</p>
-  <p>Satellite images: contains modified Copernicus Sentinel data 2026. Map base © OpenStreetMap contributors.</p>
+  <p>Satellite images: contains modified Copernicus Sentinel data 2021–2026. Map base © OpenStreetMap contributors.</p>
 </div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>

@@ -3,13 +3,13 @@
 :root {
   --paper: #f3f5f2; --sheet: #ffffff; --ink: #18231e; --ink-2: #4f5d56; --rule: #d6ded9;
   --brand: #76AD41; --brand-ink: #4A7526; --warn: #8a4a12; --warn-soft: #fbefe2;
-  --mod: #2f5f8a; --mod-soft: #e4eef7; --ok-soft: #e9f3df; --focus: #2f6db5; --radius: 8px;
+  --mod: #2f5f8a; --mod-soft: #e4eef7; --ok-soft: #e9f3df; --bad: #9b2c1f; --bad-soft: #fbe6e2; --focus: #2f6db5; --radius: 8px;
   --font: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root { --paper: #101613; --sheet: #172019; --ink: #e6ede9; --ink-2: #a0aea7; --rule: #2a3530;
     --brand-ink: #b9d99a; --warn: #f0b27a; --warn-soft: #3a2a17; --mod: #9cc3ea; --mod-soft: #1b2a38;
-    --ok-soft: #1f2e18; --focus: #7fb0ea; color-scheme: dark; }
+    --ok-soft: #1f2e18; --bad: #f2a598; --bad-soft: #3a1c17; --focus: #7fb0ea; color-scheme: dark; }
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -68,5 +68,8 @@ td:nth-child(2) { white-space: nowrap; font-weight: 700; }
 .tag.measured { background: var(--ok-soft); color: var(--brand-ink); }
 .tag.modelled { background: var(--mod-soft); color: var(--mod); }
 .tag.notrun { background: var(--warn-soft); color: var(--warn); }
+.tag.pass { background: var(--ok-soft); color: var(--brand-ink); }
+.tag.partial { background: var(--warn-soft); color: var(--warn); }
+.tag.fail { background: var(--bad-soft); color: var(--bad); }
 .method { margin-top: 18px; max-width: 80ch; } .method li { margin-bottom: .4em; }
 .foot { border-top: 1px solid var(--rule); padding: 24px 0 40px; color: var(--ink-2); font-size: .9rem; }

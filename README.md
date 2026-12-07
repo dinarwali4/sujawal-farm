@@ -6,7 +6,7 @@ A RegenX.eco site assessment of one Indus-delta farm in Sujawal, Sindh, Pakistan
 Sentinel-2 indices, Sentinel-1 radar and Sentinel-5P aerosol, set beside a regional seven-layer terrain and flood model.
 
 Nothing has been checked against soil samples, crop records or a field visit; the page lists the tests that have
-not been run and the known traps (seasonal sampling bias, single-year leverage, cloud versus salt crust).
+not been run.
 
 ## What is in this repository
 

@@ -67,9 +67,5 @@ td:nth-child(2) { white-space: nowrap; font-weight: 700; }
 .tag.measured { background: var(--ok-soft); color: var(--brand-ink); }
 .tag.modelled { background: var(--mod-soft); color: var(--mod); }
 .tag.notrun { background: var(--warn-soft); color: var(--warn); }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-@media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
-.two > div { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; }
-.two ul { margin: 0; padding-left: 1.2em; } .two li { margin: 0 0 .6em; }
 .method { margin-top: 18px; max-width: 80ch; } .method li { margin-bottom: .4em; }
 .foot { border-top: 1px solid var(--rule); padding: 24px 0 40px; color: var(--ink-2); font-size: .9rem; }

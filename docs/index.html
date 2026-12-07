@@ -17,7 +17,7 @@
     <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"></span>RegenX.eco <small>Agriculture · Farm diagnostics</small></a>
     <nav class="nav" aria-label="Sections">
       <a href="#overview">Overview</a><a href="#map-sec">Map</a><a href="#figures">Satellite images</a><a href="#results">Results</a>
-      <a href="#validation">Tests</a><a href="#limits">Limits &amp; traps</a><a href="#data">Data &amp; method</a>
+      <a href="#validation">Tests</a><a href="#data">Data &amp; method</a>
     </nav>
   </div>
 </header>
@@ -78,7 +78,7 @@
         <tr><td>Usable Sentinel-2 scenes (NDVI/NDMI/NDWI)</td><td>256 of 381</td><td><span class="tag measured">measured</span></td><td>277 of 380 for EVI/SAVI.</td></tr>
         <tr><td>Kharif peak NDVI (Sep–Oct)</td><td>0.45</td><td><span class="tag measured">measured</span></td><td>Other slides give "steady near 0.43"; the yearly time-series peaks range 0.4449–0.5089.</td></tr>
         <tr><td>July floor NDVI</td><td>0.10</td><td><span class="tag measured">measured</span></td><td>Pre-monsoon bare season; a low July value is normal, not decline. The year of the July composite is not stated.</td></tr>
-        <tr><td>Monsoon NDMI</td><td>0.27</td><td><span class="tag measured">measured</span></td><td>Near zero from January to June. Not yet recomputed from cloud-screened scenes (see traps).</td></tr>
+        <tr><td>Monsoon NDMI</td><td>0.27</td><td><span class="tag measured">measured</span></td><td>Near zero from January to June. Not yet recomputed from cloud-screened scenes (see the tests below).</td></tr>
         <tr><td>Rabi (winter) NDVI, 2022 to 2026</td><td>0.21 to 0.25</td><td><span class="tag measured">measured</span></td><td>2022–2025 are flat near 0.20–0.21 and only 2026 is higher, so the rise rests on one year.</td></tr>
         <tr><td>Annual mean aerosol index, 2026</td><td>0.8282 UVAI</td><td><span class="tag measured">measured</span></td><td>2026 runs only to July, so it includes the May–June dust peak and not the monsoon clearing. Not comparable with full years.</td></tr>
         <tr><td>Sujawal Taluka area at high or very high flood vulnerability</td><td>40.5%</td><td><span class="tag modelled">modelled</span></td><td>Layer 4 (inundation) of the regional seven-layer model; a regional figure, not for the farm. The deck does not name the dataset; it rests on analysis of the 2010 and 2022 floods.</td></tr>
@@ -95,32 +95,6 @@
         <tr><td>Monsoon NDMI recomputed on cloud-screened scenes</td><td><span class="tag notrun">not run</span></td><td>The 0.27 monsoon NDMI has not been recomputed from the 256 usable scenes or with a per-pixel cloud mask. In the unscreened series, NDMI is 0.6817 on 16 Aug 2022 when NDVI is −0.0101, a cloud signature.</td></tr>
       </tbody>
     </table></div>
-  </section>
-
-  <section class="block" id="limits" aria-labelledby="h-lim">
-    <h2 id="h-lim">Limits and known traps</h2>
-    <div class="two">
-      <div>
-        <h3>Limits</h3>
-        <ul>
-          <li>About a third of Sentinel-2 scenes were not usable: 256 of 381 for NDVI, NDMI and NDWI.</li>
-          <li>2026 contains only winter and pre-monsoon scenes, so raw annual means are not comparable across years.</li>
-          <li>Ground-truthing and soil sampling have not been done.</li>
-          <li>Salinity is an optical index, the square root of blue times red reflectance, not a soil measurement.</li>
-          <li>The aerosol index is at 7 km resolution, so it describes regional air and not individual fields.</li>
-          <li>The seven regional layers describe Sujawal Taluka, not the farm.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Traps</h3>
-        <ul>
-          <li><b>Seasonal sampling bias.</b> A raw all-scene average shows NDVI falling 0.34 to 0.21 because 2026 holds only winter and pre-monsoon scenes; the analysis compares like seasons instead.</li>
-          <li><b>The same bias in aerosol.</b> The annual mean rises steeply into 2026, but 2026 is a part-year ending in July.</li>
-          <li><b>Single-year leverage.</b> The rabi NDVI rise depends on 2026 alone (0.2072, 0.2107, 0.2074, 0.1978, then 0.2466).</li>
-          <li><b>Cloud, salt and bare soil.</b> Bright salt crust, bare soil and cloud can look alike in a brightness-based salinity index, and the files do not say how they were separated. The highest NDMI readings fall on dates when NDVI is about 0, a cloud signature, so monsoon cloud may inflate the monsoon NDMI.</li>
-        </ul>
-      </div>
-    </div>
   </section>
 
   <section class="block" id="data" aria-labelledby="h-data">

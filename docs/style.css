@@ -52,6 +52,7 @@ section.block { padding: 40px 0; border-top: 1px solid var(--rule); }
 .leaflet-container { font: inherit; }
 
 .gallery { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin-top: 18px; }
+.gallery.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
 .gallery figure { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
 .gallery img { display: block; width: 100%; height: auto; background: #000; }
 .gallery figcaption { padding: 10px 14px 14px; font-size: .92rem; }

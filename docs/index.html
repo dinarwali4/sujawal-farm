@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: https://cdnjs.cloudflare.com https://tile.openstreetmap.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Sujawal Farm: multi-sensor farm diagnostics · RegenX.eco</title>
+<meta name="description" content="Five years of Sentinel-2, Sentinel-1 and Sentinel-5P records over one Indus-delta farm in Sujawal, Sindh: cropping calendar, moisture, salinity signal, ponds and dust, with the tests each finding has and has not passed.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/regenx_stack_mark.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"></span>RegenX.eco <small>Agriculture · Farm diagnostics</small></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#overview">Overview</a><a href="#map-sec">Map</a><a href="#figures">Satellite images</a><a href="#results">Results</a>
+      <a href="#validation">Tests</a><a href="#limits">Limits &amp; traps</a><a href="#data">Data &amp; method</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" id="overview">
+    <p class="eyebrow">Agriculture · Site assessment · July 2026</p>
+    <h1>Sujawal Farm: multi-sensor farm diagnostics</h1>
+    <p class="lede">Five years of Sentinel-2 indices, Sentinel-1 radar and Sentinel-5P aerosol were read over one Indus-delta farm in
+      Sujawal, Sindh, and set beside a regional seven-layer terrain and flood model. The record shows a monsoon (kharif) greenness peak,
+      a moisture supply tied to the monsoon and a widespread optical salinity signal.</p>
+    <p class="notice"><strong>What this is, and is not.</strong> A satellite reading of the farm from open Copernicus records. Nothing here
+      has been checked against soil samples, crop records or a field visit; ground-truthing is the first phase of the roadmap.</p>
+    <ul class="stats" aria-label="Headline figures">
+      <li><b>19.65 km²</b><span>mapped area (measured)</span></li>
+      <li><b>256 of 381</b><span>Sentinel-2 scenes usable</span></li>
+      <li><b>0.45</b><span>kharif peak NDVI, Sep–Oct</span></li>
+      <li><b>Not run</b><span>ground-truth test</span></li>
+    </ul>
+    <p class="byline">Prepared by Mr. Dinar Wali, RegenX.eco · Centroid 24.5792° N, 68.2226° E (WGS84, as stated in the project deck)</p>
+  </section>
+
+  <section class="block" id="map-sec" aria-labelledby="h-map">
+    <h2 id="h-map">Farm boundary</h2>
+    <p class="muted">The boundary digitised in the project's KML (22 vertices), on an OpenStreetMap base.</p>
+    <div class="map-wrap"><div id="map" role="region" aria-label="Map of the farm boundary" tabindex="0"></div></div>
+  </section>
+
+  <section class="block" id="figures" aria-labelledby="h-fig">
+    <h2 id="h-fig">Satellite images, 6 July 2026</h2>
+    <p class="muted">Single-date Copernicus Browser exports from Sentinel-2 L2A (10 m) and Sentinel-5P, all on 6 July 2026, the pre-monsoon low
+      of the cropping calendar. A single date shows the farm at one moment; the trends below come from the five-year series, not these images.
+      Select an image to open it at full size.</p>
+    <div class="gallery">
+      <figure><a href="img/4.jpg"><img src="img/4.jpg" alt="Sentinel-2 true-colour image of the farm on 6 July 2026" loading="lazy" width="1305" height="1600"></a>
+        <figcaption><b>True colour.</b> Sentinel-2 L2A bands 4-3-2: fields, ponds and bare pre-monsoon ground as the eye would see them.</figcaption></figure>
+      <figure><a href="img/1.jpg"><img src="img/1.jpg" alt="Sentinel-2 NDVI map of the farm on 6 July 2026" loading="lazy" width="1305" height="1600"></a>
+        <figcaption><b>NDVI.</b> Vegetation index at the pre-monsoon low. Green marks vegetated plots and pond margins.</figcaption></figure>
+      <figure><a href="img/5.jpg"><img src="img/5.jpg" alt="Sentinel-2 SAVI map of the farm on 6 July 2026" loading="lazy" width="1305" height="1600"></a>
+        <figcaption><b>SAVI.</b> Soil-adjusted vegetation index, which damps the bright-soil effect on sparse pre-monsoon cover.</figcaption></figure>
+      <figure><a href="img/2.jpg"><img src="img/2.jpg" alt="Sentinel-2 moisture index map of the farm on 6 July 2026" loading="lazy" width="1305" height="1600"></a>
+        <figcaption><b>Moisture index (NDMI).</b> Leaf and surface moisture on 6 July 2026.</figcaption></figure>
+      <figure><a href="img/3.jpg"><img src="img/3.jpg" alt="Sentinel-2 NDWI map of the farm on 6 July 2026 showing ponds" loading="lazy" width="1305" height="1600"></a>
+        <figcaption><b>NDWI.</b> Open water, showing the managed ponds.</figcaption></figure>
+      <figure><a href="img/6.jpg"><img src="img/6.jpg" alt="Sentinel-5P UV aerosol index over the region on 6 July 2026" loading="lazy" width="1600" height="1600"></a>
+        <figcaption><b>Aerosol index (Sentinel-5P, 340/380 nm).</b> Regional dust and smoke at 7 km resolution; it describes the air over the area, not individual fields.</figcaption></figure>
+    </div>
+    <p class="credit">Contains modified Copernicus Sentinel data 2026; analysis RegenX.eco.</p>
+  </section>
+
+  <section class="block" id="results" aria-labelledby="h-res">
+    <h2 id="h-res">Results</h2>
+    <p class="muted"><span class="tag measured">measured</span> read from satellite records · <span class="tag modelled">modelled</span> output of a model.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Figure</th><th scope="col">Value</th><th scope="col">Kind</th><th scope="col">Note</th></tr></thead>
+      <tbody>
+        <tr><td>Mapped area</td><td>19.65 km²</td><td><span class="tag measured">measured</span></td><td>The deck also gives 4,857 acres. Cross-check: the KML boundary recomputed for this page gives about 19.74 km² (+0.5%).</td></tr>
+        <tr><td>Usable Sentinel-2 scenes (NDVI/NDMI/NDWI)</td><td>256 of 381</td><td><span class="tag measured">measured</span></td><td>277 of 380 for EVI/SAVI.</td></tr>
+        <tr><td>Kharif peak NDVI (Sep–Oct)</td><td>0.45</td><td><span class="tag measured">measured</span></td><td>Other slides give "steady near 0.43"; the yearly time-series peaks range 0.4449–0.5089.</td></tr>
+        <tr><td>July floor NDVI</td><td>0.10</td><td><span class="tag measured">measured</span></td><td>Pre-monsoon bare season; a low July value is normal, not decline. The year of the July composite is not stated.</td></tr>
+        <tr><td>Monsoon NDMI</td><td>0.27</td><td><span class="tag measured">measured</span></td><td>Near zero from January to June. Not yet recomputed from cloud-screened scenes (see traps).</td></tr>
+        <tr><td>Rabi (winter) NDVI, 2022 to 2026</td><td>0.21 to 0.25</td><td><span class="tag measured">measured</span></td><td>2022–2025 are flat near 0.20–0.21 and only 2026 is higher, so the rise rests on one year.</td></tr>
+        <tr><td>Annual mean aerosol index, 2026</td><td>0.8282 UVAI</td><td><span class="tag measured">measured</span></td><td>2026 runs only to July, so it includes the May–June dust peak and not the monsoon clearing. Not comparable with full years.</td></tr>
+        <tr><td>Sujawal Taluka area at high or very high flood vulnerability</td><td>40.5%</td><td><span class="tag modelled">modelled</span></td><td>Layer 4 (inundation) of the regional seven-layer model; a regional figure, not for the farm. The deck does not name the dataset; it rests on analysis of the 2010 and 2022 floods.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="block" id="validation" aria-labelledby="h-val">
+    <h2 id="h-val">Tests</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Test</th><th scope="col">Outcome</th><th scope="col">Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Ground truth of crop, salinity, moisture and pond findings</td><td><span class="tag notrun">not run</span></td><td>No ground-truth or independent-date check is recorded. Ground-truthing and soil sampling are Phase 1 of the roadmap. The deck says sensors are cross-checked against each other but records no test result.</td></tr>
+        <tr><td>Monsoon NDMI recomputed on cloud-screened scenes</td><td><span class="tag notrun">not run</span></td><td>The 0.27 monsoon NDMI has not been recomputed from the 256 usable scenes or with a per-pixel cloud mask. In the unscreened series, NDMI is 0.6817 on 16 Aug 2022 when NDVI is −0.0101, a cloud signature.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="block" id="limits" aria-labelledby="h-lim">
+    <h2 id="h-lim">Limits and known traps</h2>
+    <div class="two">
+      <div>
+        <h3>Limits</h3>
+        <ul>
+          <li>About a third of Sentinel-2 scenes were not usable: 256 of 381 for NDVI, NDMI and NDWI.</li>
+          <li>2026 contains only winter and pre-monsoon scenes, so raw annual means are not comparable across years.</li>
+          <li>Ground-truthing and soil sampling have not been done.</li>
+          <li>Salinity is an optical index, the square root of blue times red reflectance, not a soil measurement.</li>
+          <li>The aerosol index is at 7 km resolution, so it describes regional air and not individual fields.</li>
+          <li>The seven regional layers describe Sujawal Taluka, not the farm.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Traps</h3>
+        <ul>
+          <li><b>Seasonal sampling bias.</b> A raw all-scene average shows NDVI falling 0.34 to 0.21 because 2026 holds only winter and pre-monsoon scenes; the analysis compares like seasons instead.</li>
+          <li><b>The same bias in aerosol.</b> The annual mean rises steeply into 2026, but 2026 is a part-year ending in July.</li>
+          <li><b>Single-year leverage.</b> The rabi NDVI rise depends on 2026 alone (0.2072, 0.2107, 0.2074, 0.1978, then 0.2466).</li>
+          <li><b>Cloud, salt and bare soil.</b> Bright salt crust, bare soil and cloud can look alike in a brightness-based salinity index, and the files do not say how they were separated. The highest NDMI readings fall on dates when NDVI is about 0, a cloud signature, so monsoon cloud may inflate the monsoon NDMI.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="data" aria-labelledby="h-data">
+    <h2 id="h-data">Data and method</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Data</th><th scope="col">Detail</th><th scope="col">Resolution</th></tr></thead>
+      <tbody>
+        <tr><td>Sentinel-2 L2A (NDVI, EVI, SAVI, NDMI, NDWI, optical salinity index)</td><td>Jul 2021 to Jul 2026; cloud screen 10 to 20%</td><td>10 m</td></tr>
+        <tr><td>Sentinel-1 GRD, C-band VV</td><td>Radar backscatter for surface moisture and open water</td><td>10 m</td></tr>
+        <tr><td>Sentinel-5P UV Aerosol Index 340/380</td><td>Jul 2021 to Jul 2026</td><td>7 km</td></tr>
+        <tr><td>Regional seven-layer model</td><td>Elevation, slope, surface water, inundation, land cover, forest cover and subtypes for Sujawal Taluka; dataset names are not given in the deck</td><td>not stated</td></tr>
+      </tbody>
+    </table></div>
+    <ol class="method">
+      <li>Filter each sensor to the farm polygon and date range in Google Earth Engine; mask cloud; build median composites; clip to the farm.</li>
+      <li>Take five-year index time series from Copernicus Browser statistics.</li>
+      <li>Collapse the series into a month-of-year cropping calendar.</li>
+      <li>Compare the same season across years (kharif peak, rabi mean) instead of raw annual means.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>RegenX.eco · Islamabad · Terrain, observation and validation models for coastlines, cities, farmland, mines and glaciers.</p>
+  <p>Satellite images: contains modified Copernicus Sentinel data 2026. Map base © OpenStreetMap contributors.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="app.js"></script>
+</body>
+</html>
